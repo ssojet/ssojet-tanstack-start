@@ -127,17 +127,27 @@ describe('login and callback', () => {
     expect(cookie).toMatch(/^__ssojet_session=/)
   })
 
-  it('forwards only allow-listed login parameters', async () => {
+  it('forwards exactly the allow-listed login parameters', async () => {
     const res = await call(
-      '/auth/login?login_hint=a%40b.co&connection_id=c1&prompt=none',
-      {},
-      { ...OPTIONS, forwardLoginParams: ['login_hint', 'connection_id', 'absent'] },
+      '/auth/login?connection_id=c1&connection=acme&organization=org_1&login_hint=a%40b.co&prompt=login&redirect_uri=https%3A%2F%2Fevil.com&absent=1',
     )
     const q = new URL(res.headers.get('location') as string).searchParams
-    expect(q.get('login_hint')).toBe('a@b.co')
     expect(q.get('connection_id')).toBe('c1')
-    expect(q.has('prompt')).toBe(false)
+    expect(q.get('connection')).toBe('acme')
+    expect(q.get('organization')).toBe('org_1')
+    expect(q.get('login_hint')).toBe('a@b.co')
+    expect(q.get('prompt')).toBe('login')
+    expect(q.get('redirect_uri')).not.toBe('https://evil.com')
     expect(q.has('absent')).toBe(false)
+  })
+
+  it('URL-encodes forwarded login parameter values', async () => {
+    const res = await call('/auth/login?login_hint=a%2Bx%40b.co%26prompt%3Dnone')
+    const location = res.headers.get('location') as string
+    expect(location).toContain('login_hint=a%2Bx%40b.co%26prompt%3Dnone')
+    const q = new URL(location).searchParams
+    expect(q.get('login_hint')).toBe('a+x@b.co&prompt=none')
+    expect(q.has('prompt')).toBe(false)
   })
 
   for (const fault of ['no-exp', 'no-iat'] as const) {

@@ -102,10 +102,22 @@ export async function accessTokenFor(
   return { accessToken, setCookies: headers.getSetCookie() }
 }
 
-async function login(client: SSOJetClient, url: URL, options: SSOJetOptions): Promise<Response> {
+/**
+ * Query parameters of `/auth/login` forwarded to SSOJet, the same list as
+ * @ssojet/express. Anything else on the query string is ignored.
+ */
+export const FORWARDED_LOGIN_PARAMS = [
+  'connection_id',
+  'connection',
+  'organization',
+  'login_hint',
+  'prompt',
+] as const
+
+async function login(client: SSOJetClient, url: URL): Promise<Response> {
   const returnTo = safeReturnTo(url.searchParams.get('returnTo'))
   const authorizationParams: Record<string, string> = {}
-  for (const key of options.forwardLoginParams ?? []) {
+  for (const key of FORWARDED_LOGIN_PARAMS) {
     const value = url.searchParams.get(key)
     if (value !== null) authorizationParams[key] = value
   }
@@ -270,7 +282,7 @@ export async function handleAuthRequest(
   }
   switch (path) {
     case LOGIN_PATH:
-      return login(client, url, options)
+      return login(client, url)
     case CALLBACK_PATH:
       return callback(client, request, url)
     case LOGOUT_PATH:

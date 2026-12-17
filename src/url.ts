@@ -4,9 +4,9 @@ import { LOGIN_PATH } from './lib/paths'
 export interface LoginOptions {
   /** Same-origin path to land on after login. Default: the current page. */
   returnTo?: string
-  /** Send the user straight to one connection (needs `forwardLoginParams: ['connection_id']`). */
+  /** Send the user straight to one connection. */
   connectionId?: string
-  /** Route by email domain (needs `forwardLoginParams: ['login_hint']`). */
+  /** Route by email domain. */
   loginHint?: string
   /** Extra `/auth/login` query parameters. The server forwards only allow-listed ones. */
   params?: Record<string, string>

@@ -20,12 +20,6 @@ export interface SSOJetOptions {
   scope?: string
   /** Static authorization parameters merged into every login request. */
   authorizationParams?: Record<string, string>
-  /**
-   * Query parameters of `/auth/login` that are copied to the authorization
-   * request. Default: none (fail closed). Only list parameters any visitor
-   * may set, for example `['connection_id', 'login_hint']`.
-   */
-  forwardLoginParams?: string[]
   clockToleranceSec?: number
   sessionTtlSec?: number
 }
