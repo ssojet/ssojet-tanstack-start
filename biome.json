@@ -14,6 +14,7 @@
       "*.json",
       "*.mjs",
       "*.cjs",
+      "!.release-please-manifest.json",
       "!test/fixtures/app/src/routeTree.gen.ts",
       "!test/fixtures/app/dist"
     ]
