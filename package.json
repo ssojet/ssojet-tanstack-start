@@ -1,6 +1,6 @@
 {
   "name": "@ssojet/tanstack-start",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "SSOJet login for TanStack Start: auth server routes, server-function helpers and React components. Built on @ssojet/server-js.",
   "keywords": [
     "tanstack",
